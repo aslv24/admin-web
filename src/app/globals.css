@@ -1,19 +1,22 @@
 @import "tailwindcss";
+@source "../";
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --card: #f4f4f5;
-  --border: #e4e4e7;
-  --accent: #6366f1;
+  color-scheme: light;
+  --background: #f5f4f8;
+  --foreground: #191625;
+  --card: #ffffff;
+  --border: #e5e1ed;
+  --accent: #7c3aed;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #18181b;
-  --border: #27272a;
-  --accent: #818cf8;
+  color-scheme: dark;
+  --background: #0b0a10;
+  --foreground: #f5f3fa;
+  --card: #12111a;
+  --border: #292633;
+  --accent: #a78bfa;
 }
 
 @theme inline {
@@ -28,5 +31,66 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* The dashboard uses a few intentionally fixed dark surfaces for its night mode.
+   Remap those surfaces and muted copy when the root theme is light. */
+html[data-theme="light"] .super-admin-theme {
+  background-color: #f4f2f8;
+  color: #201b2d;
+}
+
+html[data-theme="light"] .super-admin-theme [class~="bg-[#0b0a10]"],
+html[data-theme="light"] .super-admin-theme [class~="bg-[#0e0d14]"] {
+  background-color: #f7f6fa;
+}
+
+html[data-theme="light"] .super-admin-theme [class~="bg-[#12111a]"],
+html[data-theme="light"] .super-admin-theme [class~="bg-[#0d0c13]"],
+html[data-theme="light"] .super-admin-theme [class~="bg-[#0c0b12]"],
+html[data-theme="light"] .super-admin-theme [class*="from-[#17151f]"] {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+html[data-theme="light"] .super-admin-theme [class*="bg-[#0b0a10]/"],
+html[data-theme="light"] .super-admin-theme [class*="bg-white/"] {
+  background-color: rgb(255 255 255 / 88%);
+}
+
+html[data-theme="light"] .super-admin-theme [class*="border-white/"] {
+  border-color: rgb(49 39 69 / 12%);
+}
+
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-200"],
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-300"] {
+  color: #383246;
+}
+
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-400"] {
+  color: #5d566b;
+}
+
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-500"],
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-600"],
+html[data-theme="light"] .super-admin-theme [class~="text-zinc-700"] {
+  color: #716b7d;
+}
+
+html[data-theme="light"] .super-admin-theme input,
+html[data-theme="light"] .super-admin-theme select {
+  color: #201b2d;
+}
+
+.super-admin-theme input::placeholder {
+  color: var(--input-placeholder);
+}
+
+html[data-theme="dark"] .super-admin-theme input,
+html[data-theme="dark"] .super-admin-theme select {
+  background-color: #0c0b12 !important;
+  color: #f5f3fa !important;
+  border-color: rgb(255 255 255 / 10%) !important;
 }

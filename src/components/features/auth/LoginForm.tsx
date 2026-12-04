@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, AlertTriangle, Eye, EyeOff } from "lucide-react";
 import {
+  getAccessToken,
   signInWithEmailPassword,
   signOut as signOutFromService,
 } from "@/services/auth.service";
@@ -43,9 +44,21 @@ export const LoginForm = () => {
         return;
       }
 
+      const token = await getAccessToken();
+      if (token) {
+        const platformResponse = await fetch("/api/super-admin", {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (platformResponse.ok) {
+          router.replace("/super-admin");
+          return;
+        }
+      }
+
       const role = await fetchUserRole(user.id);
 
-      if (role === "admin") {
+      if (role === "branch_admin") {
         router.replace("/admin/dashboard");
       } else if (role === "staff") {
         router.replace("/staff");

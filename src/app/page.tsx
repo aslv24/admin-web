@@ -15,16 +15,25 @@ export default function RootPage() {
       if (!session) {
         router.push("/login");
       } else {
-        let role = session.user.app_metadata?.role as string | undefined;
-
-        if (!role) {
-          role = (await fetchUserRole(session.user.id)) ?? "staff";
+        const token = session.access_token;
+        if (token) {
+          const platformResponse = await fetch("/api/super-admin", {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
+          });
+          if (platformResponse.ok) {
+            router.replace("/super-admin");
+            return;
+          }
         }
 
-        if (role === "admin") {
+        const role = await fetchUserRole(session.user.id);
+        if (role === "branch_admin") {
           router.push("/admin/dashboard");
-        } else {
+        } else if (role === "staff") {
           router.push("/staff");
+        } else {
+          router.replace("/login");
         }
       }
     };

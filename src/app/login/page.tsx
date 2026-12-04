@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function LoginPage() {
   return (
-    <div className="relative min-h-screen w-full bg-background flex items-center justify-center overflow-hidden">
+    <div className="login-theme relative min-h-screen w-full bg-background flex items-center justify-center overflow-hidden">
       
       {/* Theme Toggle */}
       <div className="absolute top-6 right-6 sm:top-8 sm:right-8 z-50">
